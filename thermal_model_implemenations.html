@@ -1,0 +1,166 @@
+<html>
+  <head>
+    <title>List of Energy Surface Balance Models for Planetary Surfaces</title>
+    <meta name="author" content="Norbert Schorghofer">
+    <link REL="stylesheet" HREF="mystylesNONO.css" TYPE="text/css">
+
+    <style>
+      A:link
+	{color: blue;
+	 text-decoration: none;
+	}
+
+      A:visited  
+	{color: blue;
+	 text-decoration: none;
+	 background-color: transparent;
+	}
+      
+      .mono-link {
+	  font-family: monospace;
+	  text-decoration: none;
+      }
+      
+      li {
+	  margin-bottom: 12px; /* Adds 24px of space below every list */
+      }
+
+    </style>
+  </head>
+
+
+  
+<body>
+  <span style="font-size: 1.5em">Surface
+    Energy Balance Models for Planetary Surfaces</span>
+<hr>
+
+<p>listed in approximately chronological order based on when they first appeared</p>
+
+
+<h2 id="d-surface-energy-balance-models">3D Surface Energy Balance Models</h2>
+  
+<p>These models include direct solar irradiance, subsurface heat storage, terrain shadowing, and terrain irradiance.</p>
+
+<ul>
+  <li>Diviner thermal model, <a href="https://doi.org/10.1126/science.1187726">Paige et al. (2010), suppl.</a><br/>
+      random rays that sample terrain irradiance 
+
+  <li><a href="doi:10.1111/j.1365-2966.2011.18718.x">Rozitis &amp; Green (2011)</a> 
+
+  <li>Schörghofer<br/>
+    multigrid accelerated horizons, viewfactor-based terrain irradiance<br/>
+    <a href="https://github.com/nschorgh/Planetary-Code-Collection" class="mono-link">https://github.com/nschorgh/Planetary-Code-Collection</a> 
+
+  <li>Rubanenko<br/>
+    <a href="https://github.com/liorruba/thermal_mode" class="mono-link">https://github.com/liorruba/thermal_mode</a>
+
+<li><a href="https://doi.org/10.1051/0004-6361/201935514">Gläser &amp; Gläser (2019)</a> 
+
+<li>Oxford3D, King et al. (2020)<br/>
+<a href="https://github.com/tw7044/O3DTM" class="mono-link">https://github.com/tw7044/O3DTM</a> 
+
+<li>NIMBUS Davidsson (JPL) ~2021 
+
+<li><a href="https://doi.org/10.1029/2021EA001968">Durga Prasad et al. (2022)</a><br/>
+COMSOL-based 
+
+<li>python-flux <a href="https://doi.org/10.1016/j.jcpx.2023.100130">Potter et al. (2023)</a><br/>
+  Fast terrain irradiance method based on hierarchic compression of
+  viewfactor matrix; links to Embree or CGAL<br/>
+  <a href="https://github.com/sampotter/fluxpy" class="mono-link">https://github.com/sampotter/fluxpy</a><br/>
+  Faster re-implementation using new butterfly library by Bertone<br/>
+  <a href="https://github.com/steo85it/butterflux" class="mono-link">https://github.com/steo85it/butterflux</a>
+
+<li><a href="https://doi.org/10.1016/j.pss.2024.105969">Formisano et al. (2024)</a><br/>
+COMSOL-based 
+
+<li>MoCSI, <a href="https://doi.org/10.1051/0004-6361/202557178">Schukart et al. (2026)</a><br/>
+  <a href="https://gitlab.git.nrw/uni-ms/ag-gundlach/public/mocsi" class="mono-link">https://gitlab.git.nrw/uni-ms/ag-gundlach/public/mocsi</a>
+
+<li>TEMPEST: A Modular Thermophysical Model for Airless Bodies with
+  Support for Surface Roughness and Non-Periodic Heating<br/>
+  <a href="https://github.com/duncanLyster/TEMPEST/" class="mono-link">https://github.com/duncanLyster/TEMPEST/</a>
+
+<li>PTM3D Hayne et al.<br/>
+  links to Embree, uses GPUs 
+
+<li>Rubanenko AI-drafted model<br/>
+  OptiX ray-tracing engine, uses GPUs 
+</ul>
+
+  <p>(Note: Most of these models are limited to small domains &lt;~50,000
+facets, because the numerical methods they use do not scale well.)</p>
+
+
+<h2 id="dedicated-terrain-shadowing-models">Dedicated Terrain Shadowing Models</h2>
+<ul>
+  <li>IllumNG
+    <a href="https://doi.org/10.1016/j.icarus.2010.10.030">Mazarico et al. (2011)</a>,
+    <a href="https://doi.org/10.1016/j.asr.2018.08.022">Mazarico et al. (2018)</a><br/>
+    terrain shadowing and direct irradiance for very large domains (~10<sup>9</sup> facets)
+    
+  <li><a href="https://doi.org/10.3847/PSJ/ac9e5b">O’Brien &amp; Byrne (2022)</a> finds doubly-shadowed regions<br/>
+    <a href="https://github.com/pcobrien/DoubleShadows/" class="mono-link">https://github.com/pcobrien/DoubleShadows/</a>
+    
+  <li><a href="https://doi.org/10.1016/j.icarus.2022.115302">Tong et al. (2023)</a><br/>
+    terrain shadowing with LOLA data 
+</ul>
+
+
+<h2 id="scattered-illumination-incomplete-list">Scattered Illumination
+(incomplete list)</h2>
+<ul>
+  <li><a href="doi:%2010.1109/LGRS.2022.3166809">Mahanti et al. (2022)</a><br/>
+      short-wavelength secondary illumination (for ShadowCam) 
+
+  <li>shadepy<br/>
+    <a href="https://github.com/steo85it/shapespy" class="mono-link">https://github.com/steo85it/shapespy</a>
+
+  <li>Yin et al. (2024) 
+
+  <li>Zhong et al. (2025) 
+
+  <li><a href="https://doi.org/10.1016/j.icarus.2025.116494">Qian et al. (2025)</a><br/>
+    shape-from-shading in shadowed regions 
+</ul>
+
+
+<h2 id="d-thermal-models-with-radiative-cooling">1D Thermal Models with
+Radiative Cooling</h2>
+<ul>
+  <li>KRC - <a href="https://doi.org/10.1029/JS082i028p04249">Mars Kieffer (1977)</a>,
+    <a href="https://doi.org/10.1029/2012JE004164">Kieffer (2013)</a><br/>
+    still widely used in Mars community, explicit time step<br/>
+    <a href="https://krc.mars.asu.edu" class="mono-link">https://krc.mars.asu.edu</a>
+    
+  <li>Spencer (1989)<br/>
+    still widely used in asteroid community, explicit time step<br/>
+    <a href="https://www2.boulder.swri.edu/~spencer/thermprojrs/"  class="mono-link">https://www2.boulder.swri.edu/~spencer/thermprojrs/</a>
+    
+  <li><a href="https://doi.org/10.3847/PSJ/ad4351">Schorghofer &amp;  Khatiwala (2024)</a> - dates back to 2001<br/>
+    semi-implicit solver<br/>
+    <a href="https://github.com/nschorgh/MSIM" class="mono-link">https://github.com/nschorgh/MSIM</a> (Mars)<br/>
+    <a href="https://github.com/nschorgh/Planetary-Code-Collection" class="mono-link">https://github.com/nschorgh/Planetary-Code-Collection</a> (airless bodies)
+    
+  <li>MARSTHERM Putzig et al. (2013)<br/>
+    explicit time step<br/>
+    <a href="hhttps://marstherm.psi.edu" class="mono-link">https://marstherm.psi.edu</a>
+
+  <li>heat1d <a href="https://doi.org/10.1002/2017JE005387">Hanye et al. (2017)</a><br/>
+    includes iterative and semi-implicit solvers<br/>
+    <a href="https://github.com/phayne/heat1d" class="mono-link">https://github.com/phayne/heat1d</a>
+    
+  <li>MultIHeatTS <a href="https://doi.org/10.3847/PSJ/ad6d6e">Mergney
+      &amp; Schmidt (2024)</a><br/>
+    fully implicit solver<br/>
+    <a href="https://gitlab.dsi.universite-paris-saclay.fr/cyril.mergny/multiheats" class="mono-link">https://gitlab.dsi.universite-paris-saclay.fr/cyril.mergny/multiheats</a>
+</ul>
+
+  <p>(Note: There are many more 1d model implementations.)</p>
+  <hr />
+<p><em>compiled by Norbert Schörghofer in 2026. For additions or
+    corrections email me.</em></p>
+
+</body>
+</html>
